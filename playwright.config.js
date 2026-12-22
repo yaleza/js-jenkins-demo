@@ -1,10 +1,26 @@
 import { defineConfig } from '@playwright/test';
 
 export default defineConfig({
-  testDir: './tests',
-  reporter: [
-    ['list'],
-    ['junit', { outputFile: 'test-results/junit.xml' }],
-    ['allure-playwright', { resultsDir: 'allure-results' }]
-  ]
+    testDir: './tests',
+
+    projects: [
+        {
+            name: 'chromium',
+            use: { browserName: 'chromium' }
+        },
+        {
+            name: 'firefox',
+            use: { browserName: 'firefox' }
+        },
+        {
+            name: 'webkit',
+            use: { browserName: 'webkit' }
+        }
+    ],
+
+    reporter: [
+        ['list'],
+        ['junit', { outputFile: 'test-results/junit.xml' }],
+        ['allure-playwright', { resultsDir: 'allure-results' }]
+    ]
 });
